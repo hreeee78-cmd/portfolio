@@ -8,8 +8,12 @@
     $("#owner").textContent = P.owner;
     $("#headline").textContent = P.headline;
     $("#intro").textContent = P.intro;
-    const slots = Array.from({ length: 8 }, (_, i) => P.cards.find(c => c.week === i + 1));
-    $("#cards").innerHTML = slots.map((c, i) => c ? `
+    // 주마다 그 주 카드를 모두 그린다(한 주에 여러 장이면 나란히). 비어 있는 주는 빈칸 하나.
+    const slots = Array.from({ length: 8 }, (_, i) => {
+      const cs = P.cards.filter(c => c.week === i + 1);
+      return cs.length ? cs.map(c => [c, i]) : [[null, i]];
+    }).flat();
+    $("#cards").innerHTML = slots.map(([c, i]) => c ? `
       <article class="card">
         ${c.img ? `<img src="${esc(c.img)}" alt="${esc(c.title)} 화면" loading="lazy">` : `<div class="noimg">${i + 1}주</div>`}
         <div class="body">
