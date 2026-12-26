@@ -9,7 +9,7 @@
     $("#headline").textContent = P.headline;
     $("#intro").textContent = P.intro;
     // 주마다 그 주 카드를 모두 그린다(한 주에 여러 장이면 나란히). 비어 있는 주는 빈칸 하나.
-    const slots = Array.from({ length: 8 }, (_, i) => {
+    const slots = Array.from({ length: 9 }, (_, i) => {
       const cs = P.cards.filter(c => c.week === i + 1);
       return cs.length ? cs.map(c => [c, i]) : [[null, i]];
     }).flat();
@@ -23,7 +23,7 @@
           <div class="judge"><b>내가 내린 판단</b>${esc(c.judgment)}</div>
           <div class="ai">${(c.ai || []).map(a => `<span>${esc(a)}</span>`).join("")}</div>
           ${c.url ? `<a class="go" href="${esc(c.url)}" target="_blank" rel="noopener">써 보기 →</a>`
-                  : `<span class="go off">링크 없음 · 합성 데이터로 만든 연습용</span>`}
+                  : `<span class="go off">링크 없음</span>`}
         </div>
       </article>` : `
       <article class="card empty"><div class="noimg">${i + 1}주</div>

@@ -19,6 +19,8 @@ h1 { font-size: 30px; color: var(--ink); letter-spacing: -.8px; line-height: 1.2
   border-radius: 14px; padding: 12px; box-shadow: 0 1px 2px rgba(20,23,28,.04); }
 .card img, .noimg { width: 116px; height: 145px; object-fit: cover; object-position: top; border-radius: 10px;
   border: 1px solid var(--line); background: #eef0f3; }
+/* 옆으로 긴 그림은 양옆을 자르지 않고 전체를 보인다. 세로로 긴 그림만 아래를 자른다. */
+.card img { height: auto; max-height: 145px; align-self: start; }
 .noimg { display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--dim); }
 .card.empty { opacity: .6; border-style: dashed; }
 .wk { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
